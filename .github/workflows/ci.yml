@@ -29,3 +29,11 @@ jobs:
           BOT_TOKEN: test-token
           OPENROUTER_API_KEY: test-key
         run: pytest -q
+
+      - name: Run type checks
+        env:
+          BOT_TOKEN: test-token
+          OPENROUTER_API_KEY: test-key
+        run: >-
+          mypy bot/chunker.py bot/db.py bot/embeddings.py
+          bot/i18n.py bot/keyboards.py bot/llm.py
