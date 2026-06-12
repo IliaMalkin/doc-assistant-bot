@@ -1,9 +1,12 @@
 import html
+import logging
 import pathlib
 import tempfile
 from datetime import datetime
 
 from aiogram import F, Router
+
+logger = logging.getLogger(__name__)
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Command
 from aiogram.types import CallbackQuery, Message
@@ -173,8 +176,13 @@ async def question(message: Message) -> None:
     locale = db.get_locale(user_id)
     try:
         answer_text, sources = rag.answer_question(user_id, message.text)
+    except ValueError as e:
+        await message.answer(t("rate_limited", locale))
+        logger.warning("question ValueError for user %d: %s", user_id, e)
+        return
     except Exception:
         await message.answer(t("rate_limited", locale))
+        logger.exception("unexpected error in question handler for user %d", user_id)
         return
 
     if _not_found(answer_text):
