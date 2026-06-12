@@ -5,3 +5,7 @@ __pycache__/
 *.db
 *.db-*
 .venv/
+
+# Backup env files
+.env.bak*
+.env.*bak*
